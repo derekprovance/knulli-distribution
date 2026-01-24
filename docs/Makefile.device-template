@@ -1,0 +1,173 @@
+# Template Makefile: Device-Specific Configuration
+# 
+# This template demonstrates the recommended pattern for adding
+# device-specific compilation configurations. Copy and adapt
+# for your project.
+#
+# Usage:
+#   make DEVICE=rg35xx-pro    # Build for RG35XX Pro
+#   make DEVICE=rg353         # Build for RG353 series
+#   make                      # Build generic (default)
+
+# =============================================================================
+# Device Detection and Configuration
+# =============================================================================
+
+# Default to generic build
+DEVICE ?= generic
+
+# Common base flags (always applied)
+BASE_CFLAGS = -Wall -Wextra -Wno-unused-parameter
+BASE_LDFLAGS = -Wl,--as-needed
+
+# Security flags (preserve unless benchmarking)
+SECURITY_CFLAGS = -fstack-protector-strong -D_FORTIFY_SOURCE=2
+SECURITY_LDFLAGS = -Wl,-z,relro,-z,now
+
+# Debug/Release toggle
+DEBUG ?= 0
+ifeq ($(DEBUG),1)
+    OPT_LEVEL = -O0 -g
+    DEBUG_FLAGS = -DDEBUG
+else
+    OPT_LEVEL = -O3
+    DEBUG_FLAGS = -DNDEBUG
+endif
+
+# =============================================================================
+# Device-Specific Configurations
+# =============================================================================
+
+# --- Generic ARM64 ---
+ifeq ($(DEVICE),generic)
+    ARCH_FLAGS =
+    DEVICE_CFLAGS =
+    DEVICE_LDFLAGS =
+endif
+
+# --- Anbernic RG35XX Pro (Allwinner H700 / Cortex-A53 / Mali-G31) ---
+ifeq ($(DEVICE),rg35xx-pro)
+    # CPU: Quad-core Cortex-A53 @ 1.5GHz
+    ARCH_FLAGS = -mcpu=cortex-a53 -mtune=cortex-a53
+    # SIMD: NEON with ARMv8 floating point and crypto
+    FPU_FLAGS = -mfpu=crypto-neon-fp-armv8 -mfloat-abi=hard
+    # Optimizations safe for this target
+    DEVICE_OPT = -funroll-loops -ftree-vectorize -fvect-cost-model=unlimited
+    # LTO for final builds (comment out for faster iteration)
+    LTO_FLAGS = -flto=auto
+    # Combined device flags
+    DEVICE_CFLAGS = $(ARCH_FLAGS) $(FPU_FLAGS) $(DEVICE_OPT) $(LTO_FLAGS)
+    DEVICE_LDFLAGS = $(LTO_FLAGS)
+    # Device-specific defines
+    DEVICE_DEFINES = -DTARGET_RG35XX_PRO -DHAS_MALI_G31 -DHAS_NEON
+endif
+
+# --- Anbernic RG35XX Plus/H (same SoC as Pro) ---
+ifeq ($(DEVICE),rg35xx-plus)
+    ARCH_FLAGS = -mcpu=cortex-a53 -mtune=cortex-a53
+    FPU_FLAGS = -mfpu=crypto-neon-fp-armv8 -mfloat-abi=hard
+    DEVICE_OPT = -funroll-loops -ftree-vectorize -fvect-cost-model=unlimited
+    LTO_FLAGS = -flto=auto
+    DEVICE_CFLAGS = $(ARCH_FLAGS) $(FPU_FLAGS) $(DEVICE_OPT) $(LTO_FLAGS)
+    DEVICE_LDFLAGS = $(LTO_FLAGS)
+    DEVICE_DEFINES = -DTARGET_RG35XX_PLUS -DHAS_MALI_G31 -DHAS_NEON
+endif
+
+# --- Anbernic RG353 series (Rockchip RK3566 / Cortex-A55 / Mali-G52) ---
+ifeq ($(DEVICE),rg353)
+    # CPU: Quad-core Cortex-A55 @ 1.8GHz (ARMv8.2-A)
+    ARCH_FLAGS = -mcpu=cortex-a55 -mtune=cortex-a55 -march=armv8.2-a+dotprod+fp16
+    # Optimizations for newer core
+    DEVICE_OPT = -funroll-loops -ftree-vectorize -fvect-cost-model=unlimited
+    # FP optimizations safe for this target
+    FP_FLAGS = -ffp-contract=fast
+    LTO_FLAGS = -flto=auto
+    DEVICE_CFLAGS = $(ARCH_FLAGS) $(DEVICE_OPT) $(FP_FLAGS) $(LTO_FLAGS)
+    DEVICE_LDFLAGS = $(LTO_FLAGS)
+    DEVICE_DEFINES = -DTARGET_RG353 -DHAS_MALI_G52 -DHAS_NEON -DHAS_DOTPROD
+endif
+
+# --- Anbernic RG351 series (Rockchip RK3326 / Cortex-A35 / Mali-G31) ---
+ifeq ($(DEVICE),rg351)
+    # CPU: Quad-core Cortex-A35 @ 1.3GHz (lower power core)
+    ARCH_FLAGS = -mcpu=cortex-a35 -mtune=cortex-a35
+    FPU_FLAGS = -mfpu=neon-fp-armv8 -mfloat-abi=hard
+    # More conservative optimization for lower-power core
+    DEVICE_OPT = -ftree-vectorize
+    LTO_FLAGS = -flto=auto
+    DEVICE_CFLAGS = $(ARCH_FLAGS) $(FPU_FLAGS) $(DEVICE_OPT) $(LTO_FLAGS)
+    DEVICE_LDFLAGS = $(LTO_FLAGS)
+    DEVICE_DEFINES = -DTARGET_RG351 -DHAS_MALI_G31 -DHAS_NEON
+endif
+
+# --- Odroid Go Advance (same as RG351) ---
+ifeq ($(DEVICE),oga)
+    ARCH_FLAGS = -mcpu=cortex-a35 -mtune=cortex-a35
+    FPU_FLAGS = -mfpu=neon-fp-armv8 -mfloat-abi=hard
+    DEVICE_OPT = -ftree-vectorize
+    LTO_FLAGS = -flto=auto
+    DEVICE_CFLAGS = $(ARCH_FLAGS) $(FPU_FLAGS) $(DEVICE_OPT) $(LTO_FLAGS)
+    DEVICE_LDFLAGS = $(LTO_FLAGS)
+    DEVICE_DEFINES = -DTARGET_OGA -DHAS_MALI_G31 -DHAS_NEON
+endif
+
+# =============================================================================
+# Final Flag Assembly
+# =============================================================================
+
+CFLAGS = $(BASE_CFLAGS) $(OPT_LEVEL) $(DEBUG_FLAGS) $(SECURITY_CFLAGS) \
+         $(DEVICE_CFLAGS) $(DEVICE_DEFINES) -fno-omit-frame-pointer
+
+CXXFLAGS = $(CFLAGS) -std=c++17
+
+LDFLAGS = $(BASE_LDFLAGS) $(SECURITY_LDFLAGS) $(DEVICE_LDFLAGS)
+
+# =============================================================================
+# Build Info (for debugging configuration issues)
+# =============================================================================
+
+.PHONY: showconfig
+showconfig:
+	@echo "=== Build Configuration ==="
+	@echo "DEVICE:    $(DEVICE)"
+	@echo "DEBUG:     $(DEBUG)"
+	@echo "CC:        $(CC)"
+	@echo "CXX:       $(CXX)"
+	@echo "CFLAGS:    $(CFLAGS)"
+	@echo "CXXFLAGS:  $(CXXFLAGS)"
+	@echo "LDFLAGS:   $(LDFLAGS)"
+	@echo "==========================="
+
+# =============================================================================
+# Example Build Rules (replace with your actual targets)
+# =============================================================================
+
+# Source files
+SRCS = $(wildcard src/*.c)
+OBJS = $(SRCS:.c=.o)
+TARGET = myapp
+
+.PHONY: all clean
+
+all: $(TARGET)
+
+$(TARGET): $(OBJS)
+	$(CC) $(CFLAGS) -o $@ $^ $(LDFLAGS)
+
+%.o: %.c
+	$(CC) $(CFLAGS) -c -o $@ $<
+
+clean:
+	rm -f $(OBJS) $(TARGET)
+
+# =============================================================================
+# Installation (optional)
+# =============================================================================
+
+PREFIX ?= /usr/local
+BINDIR = $(PREFIX)/bin
+
+.PHONY: install
+install: $(TARGET)
+	install -d $(DESTDIR)$(BINDIR)
+	install -m 755 $(TARGET) $(DESTDIR)$(BINDIR)/

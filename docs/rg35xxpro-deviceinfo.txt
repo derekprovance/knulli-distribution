@@ -1,0 +1,270 @@
+Device Information
+Model: Anbernic RG35XX Pro
+Operating System: Knulli (Batocera-based Linux distribution)
+OS Version: Gladiator-II (Build: September 2, 2025)
+Kernel: Linux 4.9.170 #8 SMP PREEMPT
+Architecture: aarch64 (ARM 64-bit)
+Device Hostname: KNULLI
+Serial Number: 2c6920920105562400000c0000000000
+
+Hardware Specifications
+System-on-Chip (SoC)
+
+Platform: Allwinner sun50iw9
+SoC Model: H616 (possibly H700 variant - same silicon, different binning)
+Compatible String: allwinner,h616arm,sun50iw9p1
+Chip ID: 33806c000c004808010556242c692092
+Chip Type: 0x00006c00
+Batch Number: 0x18230002
+
+CPU
+
+Architecture: ARMv8 64-bit
+Cores: 4x ARM Cortex-A53
+CPU Part: 0xd03
+CPU Implementer: 0x41 (ARM)
+CPU Revision: 4
+BogoMIPS: 48.00 per core (192 total)
+
+CPU Frequencies
+Speed LevelFrequencyMinimum480 MHzStep 2720 MHzStep 3936 MHzStep 41008 MHzStep 51104 MHzStep 61200 MHzStep 71320 MHzStep 81416 MHzMaximum1512 MHz (1.512 GHz)
+CPU Features
+
+Floating Point (fp)
+Advanced SIMD (asimd)
+Hardware AES encryption
+PMULL (Polynomial Multiply Long)
+SHA1 hardware acceleration
+SHA2 hardware acceleration
+CRC32 hardware acceleration
+Dynamic Frequency Scaling supported
+
+GPU
+
+Model: ARM Mali-G31 MP2 (Midgard/Bifrost architecture)
+Compatible String: arm,mali-midgard
+Driver: mali_kbase kernel module
+Device Node: /dev/mali0
+
+GPU Frequencies
+Speed LevelFrequencyMinimum420 MHzStep 2456 MHzStep 3504 MHzStep 4552 MHzStep 5600 MHzMaximum648 MHz
+Current Operating Frequency: 420 MHz (variable)
+GPU Capabilities
+
+OpenGL ES 3.2
+Vulkan 1.1
+OpenCL 2.0
+Hardware video decode/encode
+2D graphics acceleration (G2D)
+
+Memory (RAM)
+
+Total: 1 GB (1024 MB)
+Type: LPDDR3/LPDDR4
+Available at Idle: ~792 MB (973 MB total minus system usage)
+Address Range: 0x40000000 - 0x7fffffff
+CMA (Contiguous Memory Allocator): 64 MB
+Display Reserved: ~1.2 MB
+
+
+Display
+
+Resolution: 640x480 pixels
+Aspect Ratio: 4:3
+Refresh Rate: (Standard - Hz value not reported)
+Type: IPS LCD
+Controllers: Dual LCD support (lcd0, lcd1)
+HDMI Output: Supported via HDMI controller @06000000
+Display Engine: @01000000
+Deinterlace Engine: @0x01420000
+G2D Accelerator: @01g480000 (2D graphics)
+
+
+Storage
+Internal Storage (mmcblk0)
+Type: microSD card
+Capacity: 58.2 GB
+PartitionSizeMount PointPurposemmcblk0p120 MB-Boot partitionmmcblk0p216 MB-Environmentmmcblk0p35 GB/media/BATOCERASystem partitionmmcblk0p453.2 GB/media/SHAREUser data
+External Storage (mmcblk1)
+Type: microSD card
+Capacity: 119.1 GB
+PartitionSizeMount PointPurposemmcblk1p1200 MB/media/EFIEFI partitionmmcblk1p2118.9 GB/media/KNULLIKnulli OS/Data
+Storage Features
+
+File System: exFAT (data partition)
+Available Space: 34 GB (at time of spec generation)
+Controllers: 3x SD/MMC controllers
+NAND Flash Support: Available but not currently used
+NAND Controller: @04011000
+
+
+Connectivity
+Network
+
+WiFi: RTL8723DS or similar chipset (2.4 GHz)
+Bluetooth: Integrated (via bt, btlpm)
+Ethernet: Dual controllers (@05020000, @05030000)
+Current IP: 192.168.1.181 (example from capture)
+Configured SSID: Crooked Legacy
+Services: SSH enabled, Samba disabled
+
+USB
+
+Specification: USB 2.0
+Controllers: 4x USB controllers (EHCI/OHCI pairs)
+
+USB0: @0x05100000 (UDC - USB Device Controller)
+USB1: @0x05101000/0x05101400
+USB2: @0x05200000/0x05200400
+USB3: @0x05310000/0x05310400/0x05311000/0x05311400
+
+
+Modes: Host and Device mode supported
+
+
+Audio
+
+Codec: Sunxi audio codec @0x05096000
+AHUB (Audio Hub): 4 instances (ahub0-3) with MACH/PLAT interfaces
+DAM (Digital Audio Mixer): @0x05097000
+HDMI Audio: Via HDMI codec
+Input: Built-in microphone support
+Current Volume: 50/100
+Boost Max: 100-150
+Background Music: Disabled
+
+
+Input/Output Interfaces
+I2C (TWI - Two Wire Interface)
+6x I2C buses:
+
+twi@0x05002000
+twi@0x05002400
+twi@0x05002800
+twi@0x05002c00
+twi@0x05003000
+twi@0x07081400
+
+UART (Serial)
+5x UART controllers:
+
+uart@05000000
+uart@05000400
+uart@05000800
+uart@05000c00
+uart@05001000
+uart@05001400
+
+Console: ttyS0 @ 115200 baud
+PWM (Pulse Width Modulation)
+
+Channels: 6x PWM channels (pwm0-pwm5) @0300a000
+Uses: Display backlight, haptics, fan control
+
+SPI
+2x SPI controllers:
+
+spi@05010000
+spi@05011000
+
+GPIO
+
+Main GPIO: pinctrl@0300b000
+Secure GPIO: pinctrl@07022000
+GPIO Keys: Button inputs configured
+IR Receiver: s_cir@07040000 (infrared remote support)
+
+
+Video Processing
+Hardware Acceleration
+
+Video Engine: @01c0e000
+VP9 Decoder: @01c00000
+Cedar: Hardware video codec (H.264, H.265, VP9)
+VIND (Video Input): @0
+EMCE: @01905000
+VC (Video Capture): Video input support
+
+Supported Codecs
+✓ H.264 hardware decode/encode
+✓ H.265 (HEVC) hardware decode/encode
+✓ VP9 hardware decode
+✓ Hardware-accelerated video playback
+
+Power Management
+
+PMU: Power Management Unit integrated
+PRCM: Power/Reset/Clock Management
+RTC: Real-Time Clock @07000000
+PSCI: Power State Coordination Interface
+AXP2202: Power management IC
+Battery Level: 73% (at time of capture)
+Suspend Modes: suspend, hybrid (device-dependent)
+
+Battery Saver Settings (Current)
+
+Mode: dim
+Timer: 60 seconds
+Extended Mode: none
+Extended Timer: 240 seconds
+Aggressive Mode: disabled
+Display Brightness: 50%
+
+
+System Security & Features
+Security
+
+Crypto Engine: @1904000 (hardware encryption/decryption)
+Hardware AES: Supported
+Sunxi SID: Secure ID/eFuse @03006000
+Secure Boot: Capable
+Hardware RNG: Random number generation support
+
+System Management
+
+IOMMU: @030f0000 (memory management)
+Hardware Spinlock: @3004000
+Msgbox: @03003000 (inter-processor communication)
+ARISC: AR100 low-power processor management
+Smartcard: @0x05005000
+DMA Controller: @03002000
+MBUS Controller: @047fa000 (memory bus)
+ION Memory: Android-style memory manager
+
+Monitoring
+
+Thermal Sensor: @05070400
+Temperature: 44°C (typical idle)
+GPADC: General Purpose ADC for analog inputs
+Thermal Zones: CPU and GPU configured
+Cooling: Passive thermal throttling
+
+Timers
+
+System Timer: @03009000
+Architecture Timer: Built-in ARM timer
+Watchdog: @030090a0
+
+
+Software Environment
+RetroArch
+
+Version: 1.20.0 (June 6, 2025)
+Compiler: GCC 13.3.0 64-bit
+Config Location: /userdata/system/configs/retroarch/
+
+EmulationStation
+
+Status: Active (crashes on --version command)
+Process: Running standalone
+Menu Style: Default
+
+Boot Configuration
+
+Init System: /sbin/init
+Boot Device: /dev/mmcblk0p3
+Boot Type: Normal boot (boot_type=1)
+U-Boot Version: 2018.05 (05/20/2025-22:11:01)
+LCD Type: Old (legacy driver)
+Boot Reason: Button press
+
