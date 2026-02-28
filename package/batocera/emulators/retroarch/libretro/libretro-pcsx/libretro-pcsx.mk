@@ -3,8 +3,8 @@
 # libretro-pcsx
 #
 ################################################################################
-# Version: Commits on Feb 14, 2024
-LIBRETRO_PCSX_VERSION = 9aefd427e47e1cdf94578e1913054bc14a44bab6
+# Version: Commits on Feb 26, 2026
+LIBRETRO_PCSX_VERSION = 5a8cedf59569a9f99caf5fda3b6d0b46a5d376a4
 LIBRETRO_PCSX_SITE = $(call github,libretro,pcsx_rearmed,$(LIBRETRO_PCSX_VERSION))
 LIBRETRO_PCSX_LICENSE = GPLv2
 
@@ -33,6 +33,8 @@ else ifeq ($(BR2_PACKAGE_BATOCERA_TARGET_H3),y)
 LIBRETRO_PCSX_PLATFORM = rpi2
 else ifeq ($(BR2_PACKAGE_BATOCERA_TARGET_RK3128),y)
 LIBRETRO_PCSX_PLATFORM = rpi2
+else ifeq ($(BR2_PACKAGE_BATOCERA_TARGET_H700),y)
+LIBRETRO_PCSX_PLATFORM = h5
 else ifeq ($(BR2_aarch64),y)
 LIBRETRO_PCSX_PLATFORM = unix
 LIBRETRO_PCSX_EXTRA_OPTIONS = DYNAREC=ari64

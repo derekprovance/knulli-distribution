@@ -52,6 +52,16 @@ make
 # Output will be in output/images/
 ```
 
+### Building a Single Package
+
+```bash
+# Build a specific package (e.g. retroarch)
+make rg35xxpro-pkg PKG=retroarch
+
+# Force a clean rebuild (re-extracts source and re-applies patches)
+make rg35xxpro-pkg PKG=retroarch-dirclean && make rg35xxpro-pkg PKG=retroarch
+```
+
 ### Verifying Build Configuration
 
 After running `make rg35xxpro-config`, verify the configuration:
